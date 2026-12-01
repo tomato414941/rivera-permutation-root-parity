@@ -1,0 +1,27 @@
+{
+  "title": "Parity of k-th Roots of Permutations (Rivera Conjecture 1.4 in Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization resolving Conjecture 1.4 of Luis Manuel Rivera (arXiv:2611.38356v1): for every positive integer k and every c >= 2, vanishing of the signed root enumerator T_k(c) = sum_{pi in S_c, pi^k = 1} sgn(pi) forces c(c - 1) | k, together with exact p-adic valuation formulas via Artin-Hasse factorization, exact divisibility equivalence for c in {2, 3, 4, 5, 6, 7, 9, 10}, and exact zero classifications for k = 2^a and k = 2^a * 3^b, using only standard Lean axioms.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "symmetric group",
+    "roots of permutations",
+    "Artin-Hasse exponential",
+    "Dwork's lemma",
+    "p-adic valuation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2611.38356",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}

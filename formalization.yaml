@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Parity of k-th Roots of Permutations (Rivera Conjecture 1.4)
+  description: >-
+    Lean 4.35.0 formalization resolving Conjecture 1.4 of Luis Manuel Rivera
+    (arXiv:2611.38356v1, November 2026): let T_k(c) = signedRootCount k c be the signed sum
+    sum_{pi in S_c, pi^k = 1} sgn(pi) of k-th roots of the identity in the symmetric group S_c.
+    Rivera proved that T_k(c) = 0 implies rad(c(c - 1)) | k (Corollary 1.3), conjectured that
+    c(c - 1) | k for every even k and c >= 2 (Conjecture 1.4), and verified the conjecture for
+    c <= 40 (Proposition 1.5). The five compared theorems in Challenge.lean establish:
+    (1) signedRootCount_eq_zero_dvd, proving T_k(c) = 0 -> c * (c - 1) | k for every positive
+    integer k and every c >= 2; (2) signedRootCount_pos_of_odd, showing 0 < T_k(c) for every
+    odd k; (3) signedRootCount_eq_zero_iff_dvd_of_mem_small, proving the exact equivalence
+    T_k(c) = 0 <-> c * (c - 1) | k for c in {2, 3, 4, 5, 6, 7, 9, 10};
+    (4) signedRootCount_two_pow_eq_zero_iff, classifying all zeros for k = 2^a (a >= 1); and
+    (5) signedRootCount_two_three_smooth_eq_zero_iff, classifying all zeros for k = 2^a * 3^b
+    (a >= 1). The proof runs in formal power series Q[[X]] via a p-adic Artin-Hasse
+    factorization of the exponential generating function, Dwork's lemma for all primes p
+    (including p = 2), exact p-adic valuation formulas for T_k(c), and a complementary
+    missing-divisor factorization.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.CO
+  - math.GR
+  - math.NT
+  msc2020:
+  - 05A05
+  - 05A15
+  - 20B30
+  - 11S80
+sources:
+- title: >-
+    Formal power series Artin-Hasse factorization and p-adic valuation proof of Rivera
+    Conjecture 1.4
+  type: original-proof
+  relationship: other
+  note: >-
+    Proves signedRootCount_eq_zero_dvd by factoring signedRootEGF k = G_{p,k}(X) *
+    H_{p,k}(X^{p^{v+1}}) in Q[[X]] for every prime p (with v = v_p(k)) across three sign
+    regimes (odd p; p = 2 with even k; p = 2 with odd k), proving p-integrality of G_{p,k} by
+    Dwork's lemma and exact coefficient valuations pValFloor p v n = -(n(v+1) + v_p(n!)) for
+    H_{p,k}. Whenever p^{v+1} divides c or c - 1, T_k(c) is nonzero with exact p-adic valuation
+    v_p(c!) + pValFloor p v (c / p^{v+1}). Complementary sufficiency follows from
+    signedRootEGF k = (1 + X) * exp(missingDivLog k).
+- title: On the parity of kth roots of permutations
+  authors:
+  - Luis Manuel Rivera
+  year: 2026
+  location: https://arxiv.org/abs/2611.38356v1
+  type: paper
+  relationship: background
+  note: >-
+    Defines T_k(c) (signed number of solutions of pi^k = 1 in S_c), proves rad(c(c - 1)) | k
+    whenever T_k(c) = 0 (Corollary 1.3), poses Conjecture 1.4 asserting c(c - 1) | k for even
+    k and c >= 2, verifies c <= 40 (Proposition 1.5), and classifies {2, 3}-smooth zeros via
+    Table 1 and small-c sufficiency for c <= 40 in Table 2.
+- title: Higher Lie characters and root enumeration in classical Weyl groups
+  authors:
+  - Ron M. Adin
+  - Pal Hegedus
+  - Yuval Roichman
+  year: 2025
+  location: https://doi.org/10.1016/j.jalgebra.2024.10.013
+  type: paper
+  relationship: background
+  note: >-
+    Journal of Algebra 664 (2025); see also Adin, Hegedus, and Roichman, Descent set
+    distribution for permutations with cycles of only odd or only even lengths, Algebraic
+    Combinatorics 9 (2026). Studies signed root enumerators as virtual characters of S_n and
+    classical Weyl groups.
+- title: p-Divisibility of the Number of Solutions of x^p = 1 in a Symmetric Group
+  authors:
+  - Hideki Ishihara
+  - Hiroyuki Ochiai
+  - Yugen Takegahara
+  - Tomoyuki Yoshida
+  year: 2001
+  location: https://doi.org/10.1007/PL00001300
+  type: paper
+  relationship: background
+  note: >-
+    Annals of Combinatorics 5 (2001), no. 2, 197-210. Classical Artin-Hasse and Dwork-lemma
+    p-adic valuation analysis for the unsigned root count r_k(n) = |{pi in S_n : pi^k = 1}|;
+    the present formalization adapts this framework to the signed enumerator T_k(c), including
+    the signed p = 2 regime exp(2 X) * E_2(X)^(-1).
+related_formalizations:
+- id: https://github.com/tomato414941/truth-mines/tree/e6d7badb249dfd03f5292ee224945a5435c04f36/TruthMines/PermRootParity
+  relationship: upstream development
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (which also includes
+    frontier question registrations in Questions.lean and exact arithmetic cross-checks in
+    experiments/perm-root-parity/) from which this standalone Lean 4.35.0 module-system
+    package was extracted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all five compared theorems in
+    Challenge.lean using only standard axioms [propext, Classical.choice, Quot.sound].
+    Completely settles Rivera Conjecture 1.4 (signedRootCount_eq_zero_dvd) for every k >= 1
+    and c >= 2, along with odd-k positivity, exact small-c equivalence for
+    c in {2, 3, 4, 5, 6, 7, 9, 10}, and exact zero classifications for k = 2^a and
+    k = 2^a * 3^b. Also proves exact p-adic valuation theorems (PermRootParity/PadicValuation.lean)
+    and conceptual non-sufficiency obstructions at (k, c) = (56, 8) (p = 5) and (110, 11) (p = 2)
+    (PermRootParity/MainTheorems.lean). Leaves open the two follow-up questions recorded in
+    upstream truth-mines: whether {2, 3, 4, 5, 6, 7, 9, 10} is the exact set of universally
+    sufficient c >= 2, and whether missing-divisor unrepresentability is also necessary for
+    T_k(c) = 0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 4 Neon
+    - Claude Code
+    framework: Antigravity and Claude Code coding agents
+    tool_setup: >-
+      AI-assisted proof construction, Lean 4 formalization, independent AI audit, and port to
+      Lean 4.35.0 module syntax under human supervision.
+  notes: >-
+    Initial proof development, prior-work search, and Lean 4.33.1 formalization were produced
+    by Antigravity under supervision of tomato414941, independently reviewed by Claude Code
+    for statement alignment, attributions, unused hypotheses, helper deduplication, and
+    verification coverage against arXiv:2611.38356v1, and ported to standalone Lean 4.35.0
+    module syntax for Palomar Comparator verification.
+fidelity:
+  divergences: >-
+    Rivera stated Conjecture 1.4 for positive even integers k and c >= 2;
+    PermRootParity.signedRootCount_eq_zero_dvd omits the evenness hypothesis and holds for
+    every positive integer k and every c >= 2 (strictly strengthening the conjecture, while
+    PermRootParity.signedRootCount_pos_of_odd independently proves 0 < signedRootCount k c for
+    every odd k). signedRootCount k c sums (Equiv.Perm.sign pi : Int) over pi in
+    Equiv.Perm (Fin c) satisfying pi ^ k = 1, directly matching T_k(c) in arXiv:2611.38356v1.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Claude Code independent proof and statement-alignment review
+  - Antigravity standalone packaging and prior-work audit
+  notes: >-
+    No independent human mathematical peer review has been performed; tomato414941 supervised
+    the workflow as responsible author and maintainer. Automated prior-work check on
+    2026-12-01 across eight venues (arXiv, OpenAlex, Palomar, LeftToSolve, GitHub issues,
+    repositories, code, and upstream PRs) returned arXiv:2611.38356v1 and Adin-Hegedus-Roichman
+    (2025) and found no prior proof of Conjecture 1.4. Independent AI review checked theorem
+    statements and docstrings against arXiv:2611.38356v1, tightened attributions, removed an
+    unused hypothesis and dead binding, and verified standard-axiom zero-sorry compilation.
+alignment:
+  namespace: PermRootParity
+  statements:
+  - source: Rivera Conjecture 1.4 (arXiv:2611.38356v1, Section 1), divisibility c(c - 1) | k forced by T_k(c) = 0
+    lean: PermRootParity.signedRootCount_eq_zero_dvd
+    module: Challenge
+    status: proved
+    note: >-
+      Proves that for every positive integer k and every c >= 2, signedRootCount k c = 0
+      implies c * (c - 1) | k (strengthening Rivera's even-k conjecture to all k >= 1).
+  - source: Odd-exponent positivity of T_k(c) (arXiv:2611.38356v1, Section 1)
+    lean: PermRootParity.signedRootCount_pos_of_odd
+    module: Challenge
+    status: proved
+    note: >-
+      Proves that for every odd k and every c, every k-th root of 1 in S_c is even and hence
+      0 < signedRootCount k c.
+  - source: Exact divisibility equivalence T_k(c) = 0 <-> c(c - 1) | k for small c (arXiv:2611.38356v1, Table 2)
+    lean: PermRootParity.signedRootCount_eq_zero_iff_dvd_of_mem_small
+    module: Challenge
+    status: proved
+    note: >-
+      Proves signedRootCount k c = 0 <-> c * (c - 1) | k for every k >= 1 and every
+      c in {2, 3, 4, 5, 6, 7, 9, 10}.
+  - source: Exact zero classification for k = 2^a (a >= 1)
+    lean: PermRootParity.signedRootCount_two_pow_eq_zero_iff
+    module: Challenge
+    status: proved
+    note: >-
+      Proves that for a >= 1 and c >= 2, signedRootCount (2^a) c = 0 holds if and only if
+      c = 2.
+  - source: Exact zero classification for k = 2^a * 3^b (arXiv:2611.38356v1, Section 1 and Table 1)
+    lean: PermRootParity.signedRootCount_two_three_smooth_eq_zero_iff
+    module: Challenge
+    status: proved
+    note: >-
+      Proves without table enumeration that for a >= 1 and c >= 2,
+      signedRootCount (2^a * 3^b) c = 0 holds iff c = 2, or (c = 3 and 1 <= b), or
+      (c = 4 and 2 <= a and 1 <= b), or (c = 9 and 3 <= a and 2 <= b).
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
